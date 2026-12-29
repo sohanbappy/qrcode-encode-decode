@@ -8,9 +8,12 @@
 BODY: <br />
 ```
 {
-	"name" : "bappy",
-	"phone" : "01766334885",
-	"mail" : "bappy@gmail.com"
+	"name" : "Trendy Apparel",
+	"designation" : "Owner",
+	"personalPhone" : "01671887770",
+	"officePhone" : "01671887770",
+	"mail" : "trendyapparel@gmail.com",
+	"web" : "//www.facebook.com/share/1DTfLMFe1L/"
 }
 ```
 **N.B:** <br />

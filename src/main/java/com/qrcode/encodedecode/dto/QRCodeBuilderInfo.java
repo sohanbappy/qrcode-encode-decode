@@ -3,8 +3,11 @@ package com.qrcode.encodedecode.dto;
 public class QRCodeBuilderInfo {
 
     private String name;
-    private String phone;
+    private String designation;
+    private String personalPhone;
+    private String officePhone;
     private String mail;
+    private String web;
 
     public String getName() {
         return name;
@@ -14,12 +17,28 @@ public class QRCodeBuilderInfo {
         this.name = name;
     }
 
-    public String getPhone() {
-        return phone;
+    public String getDesignation() {
+        return designation;
     }
 
-    public void setPhone(String phone) {
-        this.phone = phone;
+    public void setDesignation(String designation) {
+        this.designation = designation;
+    }
+
+    public String getPersonalPhone() {
+        return personalPhone;
+    }
+
+    public void setPersonalPhone(String personalPhone) {
+        this.personalPhone = personalPhone;
+    }
+
+    public String getOfficePhone() {
+        return officePhone;
+    }
+
+    public void setOfficePhone(String officePhone) {
+        this.officePhone = officePhone;
     }
 
     public String getMail() {
@@ -28,5 +47,13 @@ public class QRCodeBuilderInfo {
 
     public void setMail(String mail) {
         this.mail = mail;
+    }
+
+    public String getWeb() {
+        return web;
+    }
+
+    public void setWeb(String web) {
+        this.web = web;
     }
 }
