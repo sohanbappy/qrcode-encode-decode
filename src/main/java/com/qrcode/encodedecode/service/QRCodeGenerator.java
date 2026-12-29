@@ -49,9 +49,7 @@ public class QRCodeGenerator {
         String qrcode = filePath + pngName;
 
         String web = hasWeb ? normalizeUrl(requestBody.getWeb().trim()) : null;
-        String content = hasWeb
-                ? buildVCard(requestBody, web)
-                : buildPlainText(requestBody);
+        String content = hasWeb ? web : buildPlainText(requestBody);
 
         String brand = hasWeb ? detectBrand(web) : null;
 
@@ -90,30 +88,6 @@ public class QRCodeGenerator {
         return "https://" + web;
     }
 
-    private String buildVCard(QRCodeBuilderInfo info, String web) {
-        StringBuilder vCard = new StringBuilder();
-        vCard.append("BEGIN:VCARD\r\n");
-        vCard.append("VERSION:3.0\r\n");
-        String displayName = info.getName() == null ? "" : info.getName().trim();
-        if (displayName.isEmpty()) {
-            displayName = web;
-        }
-        vCard.append("FN:").append(escapeVCard(displayName)).append("\r\n");
-        appendVCardLine(vCard, "TITLE", info.getDesignation());
-        appendVCardLine(vCard, "TEL;TYPE=CELL", info.getPersonalPhone());
-        appendVCardLine(vCard, "TEL;TYPE=WORK", info.getOfficePhone());
-        appendVCardLine(vCard, "EMAIL", info.getMail());
-        vCard.append("URL:").append(web).append("\r\n");
-        vCard.append("END:VCARD");
-        return vCard.toString();
-    }
-
-    private void appendVCardLine(StringBuilder vCard, String key, String value) {
-        if (value != null && !value.trim().isEmpty()) {
-            vCard.append(key).append(":").append(escapeVCard(value.trim())).append("\r\n");
-        }
-    }
-
     private String buildPlainText(QRCodeBuilderInfo info) {
         StringBuilder text = new StringBuilder();
         appendPlainLine(text, info.getName());
@@ -131,13 +105,6 @@ public class QRCodeGenerator {
             }
             text.append(value.trim());
         }
-    }
-
-    private String escapeVCard(String value) {
-        return value.replace("\\", "\\\\")
-                .replace(";", "\\;")
-                .replace(",", "\\,")
-                .replace("\n", "\\n");
     }
 
     private String detectBrand(String web) {
